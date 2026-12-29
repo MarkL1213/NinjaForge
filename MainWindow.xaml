@@ -100,12 +100,16 @@
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
-                        <CheckBox x:Name="SafeModeCheckBox" Content="Safe Mode" HorizontalAlignment="Center" Margin="5,5,5,5" VerticalAlignment="Center" Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2"/>
-                        <Button x:Name="LaunchButton" Content="Launch" Margin="5,0,5,5" Click="LaunchButton_Click" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="0" Grid.Row="1"/>
-                        <Button x:Name="LaunchAndCleanButton" Content="Clean and launch" Margin="5,0,5,5" Click="LaunchAndCleanButton_Click" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1" Grid.Row="1"/>
-
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="0" Grid.ColumnSpan="2">
+                            <Label>Version:</Label>
+                            <Label x:Name="VersionLabel"/>
+                        </StackPanel>
+                        <CheckBox x:Name="SafeModeCheckBox" Content="Safe Mode" HorizontalAlignment="Center" Margin="5,5,5,5" VerticalAlignment="Center" Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2"/>
+                        <Button x:Name="LaunchButton" Content="Launch" Margin="5,0,5,5" Click="LaunchButton_Click" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="0" Grid.Row="2"/>
+                        <Button x:Name="LaunchAndCleanButton" Content="Clean and launch" Margin="5,0,5,5" Click="LaunchAndCleanButton_Click" Height="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1" Grid.Row="2"/>
                     </Grid>
                 </Border>
 

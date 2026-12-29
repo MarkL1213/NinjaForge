@@ -35,8 +35,8 @@ namespace NinjaForge
         public string InstallDirectory { get { return _installDirectory; } }
         public string DBDirectory { get { return Path.Combine(DocumentsDirectory, "db"); } }
         public string Executable { get { return Path.Combine(_installDirectory,"bin","NinjaTrader.exe"); } }
-        public string DocumentsDirectory { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),"NinjaTrader 8"); }
-}
+        public string DocumentsDirectory { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "NinjaTrader 8"); } }
+        public string? Version { get { return HasError ? "" : FileVersionInfo.GetVersionInfo(Executable).ProductVersion; } }
     }
 
     public class StartupWorkspace
@@ -414,9 +414,6 @@ namespace NinjaForge
         }
     }
 
-    ///
-    /// IGNORE: This class is a work in progress for potential new feature support.
-    ///
     public class NinjaTraderDatabaseManager
     {
         public string ManagerDBDirectory

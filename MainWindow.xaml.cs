@@ -11,7 +11,8 @@ namespace NinjaForge
 
         public MainWindow()
         {
-            _cleaner = new NinjaTraderCleaner(new NinjaTraderInstallSettings().DocumentsDirectory);
+            NinjaTraderInstallSettings ntInstall = new NinjaTraderInstallSettings();
+            _cleaner = new NinjaTraderCleaner(ntInstall.DocumentsDirectory);
 
             _application = Application.Current as App;
             if (_application == null)
@@ -30,6 +31,8 @@ namespace NinjaForge
             }
 
             InitializeComponent();
+            VersionLabel.Content = ntInstall.Version;
+
             SafeModeCheckBox.IsChecked = _application.SafeMode;
             SafeModeCheckBox.Checked += SafeModeCheckBox_Checked;
             SafeModeCheckBox.Unchecked += SafeModeCheckBox_Unchecked;
